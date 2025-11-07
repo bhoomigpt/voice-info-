@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voice to Image</title>
+</head>
+<body>
+    <h1>Record Your Voice</h1>
+    <p>Click to record your voice and get related images</p>
+
+    <input type="file" id="audio" accept="audio/*">
+    <button onclick="sendAudio()">Send</button>
+
+    <script>
+        function sendAudio() {
+            const fileInput = document.getElementById('audio');
+            const file = fileInput.files[0];
+            if (!file) {
+                alert("Select an audio file first!");
+                return;
+            }
+            const formData = new FormData();
+            formData.append('audio', file);
+
+            fetch('/listen', { method: 'POST', body: formData })
+                .then(response => response.text())
+                .then(html => {
+                    document.body.innerHTML = html;
+                })
+                .catch(err => console.error(err));
+        }
+    </script>
+</body>
+</html>

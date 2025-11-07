@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Info Finder</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>🎤 Voice Info Finder</h1>
+
+    <!-- Voice input -->
+    <button onclick="startDictation()">🎙️ Speak Now</button>
+
+    <form method="POST" id="voiceForm">
+        <input type="text" id="query" name="query" placeholder="Speak or type something..." required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if info %}
+    <div class="result">
+        <h2>Information:</h2>
+        <p>{{ info }}</p>
+
+        {% if other_results %}
+        <p><strong>Other possible pages:</strong> {{ other_results | join(', ') }}</p>
+        {% endif %}
+
+        <h2>Images:</h2>
+        <div class="images">
+            {% for img in images %}
+            <img src="{{ img }}" alt="Image">
+            {% endfor %}
+        </div>
+
+        {% if pdf_file %}
+        <a href="{{ pdf_file }}" download class="pdf-btn">Download PDF</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function startDictation() {
+    if (window.hasOwnProperty('webkitSpeechRecognition')) {
+        var recognition = new webkitSpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = "en-US";
+        recognition.start();
+
+        recognition.onresult = function(e) {
+            document.getElementById('query').value = e.results[0][0].transcript;
+            recognition.stop();
+            document.getElementById('voiceForm').submit(); // auto submit
+        };
+        recognition.onerror = function(e) {
+            recognition.stop();
+            alert("Voice recognition error, please try again.");
+        }
+    } else {
+        alert("Your browser does not support speech recognition. Use Chrome.");
+    }
+}
+</script>
+</body>
+</html>
