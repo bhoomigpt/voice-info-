@@ -1,45 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Voice Info Finder</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Voice Info Finder</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<div class="container">
-    <h1>🎤 Voice Info Finder</h1>
+    <div class="container">
+        <h1>🎤 Voice Info Finder</h1>
 
-    <!-- Voice input -->
-    <button onclick="startDictation()">🎙️ Speak Now</button>
+        <form method="POST">
+            <input type="text" id="query" name="query" placeholder="Speak or type something..." required>
+            <button type="submit">Search</button>
+            <button type="button" onclick="startDictation()">🎤 Speak</button>
+        </form>
 
-    <form method="POST" id="voiceForm">
-        <input type="text" id="query" name="query" placeholder="Speak or type something..." required>
-        <button type="submit">Search</button>
-    </form>
-
-    {% if info %}
-    <div class="result">
-        <h2>Information:</h2>
-        <p>{{ info }}</p>
-
-        {% if other_results %}
-        <p><strong>Other possible pages:</strong> {{ other_results | join(', ') }}</p>
+        {% if info %}
+        <div class="info">
+            <h2>Information:</h2>
+            <p>{{ info }}</p>
+        </div>
         {% endif %}
 
-        <h2>Images:</h2>
+        {% if images %}
         <div class="images">
+            <h2>Images:</h2>
             {% for img in images %}
-            <img src="{{ img }}" alt="Image">
+                <img src="{{ img }}" alt="Image">
             {% endfor %}
         </div>
+        {% endif %}
 
         {% if pdf_file %}
-        <a href="{{ pdf_file }}" download class="pdf-btn">Download PDF</a>
+        <div class="pdf">
+            <a href="{{ pdf_file }}" download>📄 Download PDF</a>
+        </div>
+        {% endif %}
+
+        {% if other_results %}
+        <div class="other-results">
+            <h3>Other possible pages:</h3>
+            <ul>
+            {% for r in other_results %}
+                <li>{{ r }}</li>
+            {% endfor %}
+            </ul>
+        </div>
         {% endif %}
     </div>
-    {% endif %}
-</div>
 
 <script>
 function startDictation() {
@@ -47,22 +54,23 @@ function startDictation() {
         var recognition = new webkitSpeechRecognition();
         recognition.continuous = false;
         recognition.interimResults = false;
-        recognition.lang = "en-US";
+        recognition.lang = 'en-US';
         recognition.start();
 
         recognition.onresult = function(e) {
             document.getElementById('query').value = e.results[0][0].transcript;
             recognition.stop();
-            document.getElementById('voiceForm').submit(); // auto submit
         };
+
         recognition.onerror = function(e) {
             recognition.stop();
-            alert("Voice recognition error, please try again.");
+            alert("Microphone error: " + e.error);
         }
     } else {
-        alert("Your browser does not support speech recognition. Use Chrome.");
+        alert("Your browser does not support speech recognition. Use Chrome or Edge.");
     }
 }
 </script>
+
 </body>
 </html>

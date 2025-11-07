@@ -1,0 +1,7 @@
+flask
+wikipedia
+fpdf
+transformers
+torch
+torchvision
+Pillow

@@ -1,28 +1,57 @@
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(to right, #83a4d4, #b6fbff);
-    margin: 0; padding: 0;
-}
-.container {
-    width: 80%; margin: 50px auto;
-    background: rgba(255,255,255,0.95); padding: 30px;
-    border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
     text-align: center;
+    padding: 20px;
 }
-h1 { margin-bottom: 20px; color: #333; }
-form input[type="text"] {
-    padding: 10px; width: 60%; border: 1px solid #ccc; border-radius: 8px;
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
-form button {
-    padding: 10px 20px; border: none;
-    background-color: #4CAF50; color: white; border-radius: 8px;
-    cursor: pointer; margin-left: 10px;
+
+input[type="text"] {
+    width: 70%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
 }
-form button:hover { background-color: #45a049; }
-button { padding: 10px 20px; border-radius: 8px; background-color: #2196F3; color:white; border:none; cursor:pointer; }
-button:hover { background-color: #0b7dda; }
-.result { margin-top: 30px; text-align: left; }
-.images { display: flex; flex-wrap: wrap; gap: 10px; }
-.images img { width: 200px; height: 150px; object-fit: cover; border-radius: 10px; }
-.pdf-btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #ff5722; color: white; text-decoration: none; border-radius: 8px; }
-.pdf-btn:hover { background-color: #e64a19; }
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+.images img {
+    width: 150px;
+    height: 150px;
+    margin: 5px;
+    border-radius: 5px;
+}
+
+.pdf a {
+    display: inline-block;
+    margin: 10px 0;
+    padding: 10px 15px;
+    background-color: #2196F3;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.pdf a:hover {
+    background-color: #0b7dda;
+}
